@@ -123,7 +123,7 @@ async function saveFieldDefinition(
   custom = await models["fieldDefinitions"].findOneAndUpdate(
     { _id: custom._id },
     { fields: data.fields, name: data.name },
-    { new: true }
+    { returnDocument: "after" }
   );
   return {
     base,

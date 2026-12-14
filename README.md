@@ -49,3 +49,25 @@ If inlineWithObject == false it will create a new collection called [schemaName]
   }
 
 # Then extend your schemas
+
+
+## Mongoose 9
+
+This package requires Node.js 20.19.0 or newer and declares Mongoose
+`^9.13.4` as a peer dependency. Install Mongoose in the consuming service
+and pass its Mongoose instance or connection to `init(database, router, options)`.
+Models register on that supplied database; the development dependency supports
+this repository's tests and standalone demo.
+
+Queries returning updated documents use `returnDocument: "after"`. The metadata
+save/update/delete hooks return promises and preserve the source database's
+casting and validation.
+
+Run `npm ci` followed by `npm test` for the database-free regression tests.
+The existing MongoDB integration suite runs when `MONGO_DB_DEN` is set; it can
+also be selected with `npm run test:integration`. Without a URI, that suite is
+skipped. Regression tests exercise real Mongoose models and middleware, replacing
+only the database transport.
+
+Requiring Mongoose 9 drops support for consumers using earlier major versions.
+Publish this change in a new major package release before updating consumers.

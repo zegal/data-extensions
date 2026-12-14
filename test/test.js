@@ -7,7 +7,9 @@ const employeeMetadataExtensionOption = require("./employee-options");
 
 const MONGO_URI = process.env.MONGO_DB_DEN;
 
-describe("This test suit tests the init and extendMetaData", () => {
+const describeMongo = MONGO_URI ? describe : describe.skip;
+
+describeMongo("init and extendMetaData against MongoDB", () => {
   test("Connect with mongodb with mongoose package", async () => {
     const mongoose = new Mongoose();
     mongoose.set("strictQuery", true);

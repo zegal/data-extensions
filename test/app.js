@@ -10,11 +10,7 @@ const logger = require("../src/commons/logger/app");
 const Mongoose = require("mongoose").Mongoose; // to make diff instance of mongoose as we have to connect 2 db
 let mongoose = new Mongoose();
 
-mongoose.connect(process.env.MONGO_DB_URL, {
-  useNewUrlParser: true,
-  useFindAndModify: false,
-  useUnifiedTopology: true,
-});
+mongoose.connect(process.env.MONGO_DB_URL);
 
 const { init, extendMetaData } = require("../src");
 
@@ -82,7 +78,7 @@ let EmployeeModel = mongoose.model("employee", EmployeeSchema);
 
 app.use("/employee/:id", async (req, res) => {
   let result = await EmployeeModel.findOne({
-    _id: mongoose.Schema.Types.ObjectId(req.params.id),
+    _id: new mongoose.Types.ObjectId(req.params.id),
   });
   res.send(result);
 });

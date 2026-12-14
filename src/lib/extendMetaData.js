@@ -172,13 +172,13 @@ async function saveMeta(stateObject, { schema, query }) {
           await model.updateMany(
             { origin: meta.origin, refId: { $in: stateObject["idArray"] } },
             { $set: meta },
-            { upsert: true, new: true }
+            { upsert: true }
           );
         } else {
           await model.updateOne(
             { origin: meta.origin, refId: meta.refId },
             { $set: meta },
-            { upsert: true, new: true }
+            { upsert: true }
           );
         }
       }

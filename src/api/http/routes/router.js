@@ -54,7 +54,7 @@ async function saveMeta(schemaName, id, key, body) {
       refId: new mongoose.Types.ObjectId(id),
     },
     { [key]: body },
-    { new: true, upsert: true }
+    { returnDocument: "after", upsert: true }
   );
 }
 
